@@ -1,0 +1,18 @@
+# Образ для локальной разработки: код монтируется томом, гемы — в отдельном томе.
+# Продовый образ — корневой Dockerfile (собирает и админку, и Rails).
+# Версия совпадает с backend/.ruby-version и ARG RUBY_VERSION в корневом Dockerfile.
+FROM ruby:3.4.13-slim
+
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+      build-essential git libpq-dev libyaml-dev pkg-config curl \
+      libvips42t64 postgresql-client && \
+    rm -rf /var/lib/apt/lists/*
+
+ENV LANG=C.UTF-8 \
+    BUNDLE_PATH=/usr/local/bundle \
+    BUNDLE_JOBS=4
+
+RUN gem install rails -v 8.1.4.1 --no-document
+
+WORKDIR /rails

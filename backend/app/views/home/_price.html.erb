@@ -1,0 +1,48 @@
+<section class="section section--soft" id="price">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Цены</span>
+      <h2 class="h2">Одна цена для всех предметов</h2>
+    </div>
+    <div class="price">
+      <div class="price__main">
+        <span class="kicker">Занятие <%= plain(site.lesson_duration) %></span>
+        <div class="price__num"><% if site.price_from %><small>от</small><% end %><%= rub(site.price_individual) %></div>
+        <% if @subjects.any? %><p><%= subject_list_sentence(@subjects) %> — стоимость одинаковая.</p><% end %>
+        <% if site.price_included.any? %>
+          <ul><% site.price_included.each do |item| %><li><%= icon(:check) %><%= plain(item) %></li><% end %></ul>
+        <% end %>
+        <a class="btn btn--sun" href="#signup">Записаться на занятие</a>
+      </div>
+      <div>
+        <div class="cmp">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Параметр</span></th>
+                <th scope="col">Индивидуально<small>1 ученик и преподаватель</small></th>
+                <th scope="col">Мини-группа<small><%= plain(site.group_size) %> <%= plural(last_number(site.group_size), "ученик", "ученика", "учеников") %></small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Стоимость</th>
+                <td><b><%= price_label(site.price_individual) %></b></td>
+                <td><b><%= price_label(site.price_group) %></b><br><span class="cmp__per">с человека</span></td>
+              </tr>
+              <% site.price_rows.each do |row| %>
+                <tr>
+                  <th scope="row"><%= plain(row["label"]) %></th>
+                  <% %w[individual group].each do |column| %>
+                    <td><% if yes_cell?(row[column]) %><span class="yes"><%= icon(:check, size: 18) %>да</span><% else %><%= rich(row[column]) %><% end %></td>
+                  <% end %>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <% if site.price_note.present? %><p class="price__note"><%= rich(site.price_note) %></p><% end %>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,51 @@
+# Локальная разработка и тестирование: docker compose up
+#   сайт    — http://localhost:3000
+#   админка — http://localhost:3000/admin  (собранная; для разработки — Vite, см. README)
+name: vuf-school
+
+x-db-env: &db-env
+  DB_HOST: db
+  DB_USERNAME: vuf
+  DB_PASSWORD: vuf_local_only
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: vuf
+      POSTGRES_PASSWORD: vuf_local_only
+      POSTGRES_DB: vuf_school_development
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vuf -d vuf_school_development"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    # Порт наружу не публикуется: база доступна только контейнеру web.
+
+  web:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.dev
+    image: vuf-dev
+    command: bash -c "rm -f tmp/pids/server.pid && bundle check >/dev/null || bundle install && bin/rails db:prepare && bin/rails server -b 0.0.0.0 -p 3000"
+    environment:
+      <<: *db-env
+      RAILS_ENV: development
+      # Ссылки в уведомлениях о заявках ведут сюда
+      APP_HOST: http://localhost:3000
+    volumes:
+      - ./backend:/rails
+      - bundle:/usr/local/bundle
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    stdin_open: true
+    tty: true
+
+volumes:
+  db-data:
+  bundle:

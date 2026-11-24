@@ -1,0 +1,20 @@
+<% password_digest = BCrypt::Password.create("correct-horse-battery", cost: BCrypt::Engine::MIN_COST) %>
+
+admin:
+  email_address: admin@example.com
+  password_digest: <%= password_digest %>
+  name: Админ
+  role: admin
+
+manager:
+  email_address: manager@example.com
+  password_digest: <%= password_digest %>
+  name: Менеджер
+  role: manager
+
+inactive:
+  email_address: former@example.com
+  password_digest: <%= password_digest %>
+  name: Бывший сотрудник
+  role: manager
+  active: false

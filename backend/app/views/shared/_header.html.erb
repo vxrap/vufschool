@@ -1,0 +1,17 @@
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="logo" href="/#top" aria-label="VUF School — наверх"><span class="logo__mark">V</span><span class="logo__txt">VUF<span>School</span></span></a>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="/#subjects">Предметы</a>
+      <a href="/#teachers">Преподаватели</a>
+      <a href="/#how">Как проходит</a>
+      <a href="/#price">Цены</a>
+      <a href="/#faq">Вопросы</a>
+    </nav>
+    <div class="hdr__act">
+      <a class="hdr__phone" href="<%= site.phone_href %>" aria-label="Позвонить: <%= site.phone %>" data-goal="phone"><%= icon(:phone) %><span><%= plain(site.phone).tr(" ", SiteHelper::NBSP) %><small><%= plain(site.phone_note) %></small></span></a>
+      <a class="btn btn--sun btn--sm" href="/#signup">Записаться</a>
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>

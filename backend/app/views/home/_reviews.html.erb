@@ -1,0 +1,23 @@
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Отзывы</span>
+      <h2 class="h2">Что говорят родители</h2>
+    </div>
+    <% if @reviews.any?(&:example?) %>
+      <p class="demo-note"><%= icon(:pen) %>Макет блока. Тексты ниже — примеры: замените их реальными отзывами со скриншотами из мессенджера.</p>
+    <% end %>
+    <div class="reviews">
+      <% @reviews.each do |review| %>
+        <figure class="review">
+          <% if review.example? %><span class="review__tag">пример</span><% end %>
+          <div class="stars" role="img" aria-label="<%= review.rating %> из 5">
+            <% review.rating.times do %><%= icon(:star, size: 18) %><% end %>
+          </div>
+          <q><%= rich(review.body) %></q>
+          <figcaption class="review__by"><i aria-hidden="true"><%= review.author_name.first %></i><span><b><%= review.author_name %></b><%= plain(review.author_caption) %></span></figcaption>
+        </figure>
+      <% end %>
+    </div>
+  </div>
+</section>

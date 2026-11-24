@@ -1,0 +1,29 @@
+# Контекст сборки — корень проекта (см. Dockerfile). Секреты, логи и загрузки в образ не попадают.
+.git/
+**/.gitignore
+**/.env*
+!.env.example
+docs/
+docker/
+**/node_modules/
+
+# Rails
+backend/.bundle
+backend/config/master.key
+backend/config/credentials/*.key
+backend/log/*
+!backend/log/.keep
+backend/tmp/*
+!backend/tmp/.keep
+backend/storage/*
+!backend/storage/.keep
+backend/public/assets
+# админка собирается внутри образа
+backend/public/admin
+
+# Админка
+admin/dist/
+
+Dockerfile*
+.dockerignore
+docker-compose*.yml

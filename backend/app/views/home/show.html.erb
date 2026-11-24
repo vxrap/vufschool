@@ -1,0 +1,25 @@
+<% content_for :head do %>
+  <script type="application/ld+json"><%= json_escape(organization_json_ld(@subjects).to_json).html_safe %></script>
+<% end %>
+<main>
+<%= render "home/hero" %>
+<%= render "home/creds" if site.credentials.any? %>
+<%= render "home/goals" if site.goals.any? %>
+<%= render "home/subjects" if @subjects.any? %>
+<%= render "home/teachers" if @teachers.any? %>
+<%= render "home/how" %>
+<%= render "home/reviews" if @reviews.any? %>
+<%= render "home/price" %>
+<%= render "home/signup" %>
+<%= render "home/faq" if @faq.any? %>
+</main>
+<nav class="mbar" id="mbar" aria-label="Быстрая связь">
+  <a class="m-ico" href="<%= site.phone_href %>" aria-label="Позвонить" data-goal="phone"><%= icon(:phone) %></a>
+  <% if site.telegram_url.present? %>
+    <a class="m-ico" href="<%= site.telegram_url %>" target="_blank" rel="noopener" aria-label="Telegram" data-goal="telegram"><%= icon(:tg) %></a>
+  <% else %>
+    <a class="m-ico" href="mailto:<%= site.email %>" aria-label="Написать на почту"><%= icon(:mail) %></a>
+  <% end %>
+  <a class="btn btn--sun" href="#signup">Записаться</a>
+</nav>
+<script type="application/json" id="site-data"><%= json_escape(picker_data(@subjects, @teachers).to_json).html_safe %></script>

@@ -1,0 +1,16 @@
+<% content_for :title, "#{@page.title} — VUF School" %>
+<% content_for :description, "#{@page.title} онлайн-школы VUF School." %>
+<% content_for :canonical, request.base_url + request.path %>
+<% content_for :body_class, "page-legal" %>
+<main class="section legal">
+  <div class="wrap legal__in">
+    <a class="link" href="/">← На главную</a>
+    <h1 class="h2"><%= @page.title %></h1>
+    <% if @html.present? %>
+      <article class="legal__body"><%= @html %></article>
+    <% else %>
+      <p class="sub">Документ готовится. По вопросам пишите на <a href="mailto:<%= site.email %>"><%= site.email %></a>.</p>
+    <% end %>
+    <p class="legal__updated">Обновлено <%= l(@page.updated_at || Time.current, format: "%-d %B %Y") %></p>
+  </div>
+</main>

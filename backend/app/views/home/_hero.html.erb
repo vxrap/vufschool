@@ -1,0 +1,59 @@
+<% lead_teacher = @teachers.first %>
+<section class="hero" id="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <% if site.hero_eyebrow.present? %><span class="eyebrow"><i></i><%= plain(site.hero_eyebrow) %></span><% end %>
+      <h1><%= rich(site.hero_title, strong: :mark) %></h1>
+      <% if site.hero_lead.present? %><p class="lead"><%= rich(site.hero_lead) %></p><% end %>
+
+      <% if @subjects.any? %>
+      <div class="picker" id="picker">
+        <p class="picker__title"><%= plain(site.picker_title) %></p>
+        <div class="picker__row">
+          <span class="picker__label" id="pk-grade-l">Класс</span>
+          <div class="chips" role="group" aria-labelledby="pk-grade-l" data-group="grade">
+            <% Lead::GRADES.each do |grade| %><button type="button" class="chip chip--num" data-v="<%= grade %>" aria-pressed="false"><%= grade %></button><% end %>
+          </div>
+        </div>
+        <div class="picker__row">
+          <span class="picker__label" id="pk-subj-l">Предмет</span>
+          <div class="chips" role="group" aria-labelledby="pk-subj-l" data-group="subj">
+            <% @subjects.each do |subject| %><button type="button" class="chip" data-v="<%= subject.key %>" aria-pressed="false"><%= subject.tab_label_or_name %></button><% end %>
+          </div>
+        </div>
+        <div class="picker__foot">
+          <a class="btn btn--sun" href="#signup" id="pk-go">Подобрать преподавателя <%= icon(:arrow) %></a>
+          <div class="who" id="pk-who" aria-live="polite">Выберите предмет — покажем, кто ведёт</div>
+        </div>
+      </div>
+      <% end %>
+
+      <ul class="facts">
+        <li><%= icon(:check) %><span><b><%= price_label(site.price_individual) %></b> за <%= plain(site.lesson_duration) %></span></li>
+        <% if site.group_size.present? %>
+          <li><%= icon(:check) %><span><b>1:1</b> или группа <%= plain(site.group_size) %> <%= plural(last_number(site.group_size), "человек", "человека", "человек") %></span></li>
+        <% end %>
+        <% if site.platforms.present? %><li><%= icon(:check) %><span><%= plain(site.platforms) %></span></li><% end %>
+      </ul>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="lesson">
+        <div class="lesson__bar"><span class="live">Идёт занятие</span><span>Алгебра · 8 класс</span><span class="t">32:15</span></div>
+        <div class="board">
+          <div class="board__topic">Квадратные уравнения</div>
+          <div class="board__eq"><i>x</i>² − 5<i>x</i> + 6 = 0</div>
+          <div class="board__ln"><i>D</i> = 25 − 24 = 1</div>
+          <div class="board__ln"><i>x</i>₁ = 2, &nbsp;<i>x</i>₂ = 3 <span class="ok"><%= icon(:check, size: 16) %></span></div>
+          <div class="board__note">Проверка: 4 − 10 + 6 = 0</div>
+        </div>
+        <div class="people">
+          <div class="tile tile--t"><b class="tile__av"><%= lead_teacher ? teacher_avatar(lead_teacher) : "V" %></b><span><%= lead_teacher ? "#{lead_teacher.short_name} · преподаватель" : "Преподаватель" %></span></div>
+          <div class="tile tile--s"><b class="tile__av">М</b><span>Маша · 8 класс</span></div>
+        </div>
+      </div>
+      <div class="float float--a"><span class="badge badge--ok"><%= icon(:check) %></span><span>Домашнее задание проверено<small>материалы — в личном кабинете</small></span></div>
+      <div class="float float--b"><span class="badge badge--cal"><%= icon(:cal) %></span><span>Следующее занятие<small>четверг, 18:00</small></span></div>
+    </div>
+  </div>
+</section>

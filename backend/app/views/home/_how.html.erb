@@ -1,0 +1,29 @@
+<% if site.steps.any? || site.benefits.any? %>
+<section class="section section--soft" id="how">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Как проходит</span>
+      <h2 class="h2">От заявки до регулярных занятий<% if site.steps.any? %> — <%= site.steps.size %> <%= plural(site.steps.size, "шаг", "шага", "шагов") %><% end %></h2>
+    </div>
+    <div class="how<%= " how--single" if site.steps.empty? || site.benefits.empty? %>">
+      <% if site.steps.any? %>
+        <ol class="steps">
+          <% site.steps.each do |step| %>
+            <li class="step"><h3><%= plain(step["title"]) %></h3><% if step["text"].present? %><p><%= rich(step["text"]) %></p><% end %></li>
+          <% end %>
+        </ol>
+      <% end %>
+      <% if site.benefits.any? %>
+        <aside class="parent">
+          <h3>Что получает родитель</h3>
+          <ul>
+            <% site.benefits.each do |benefit| %>
+              <li><i><%= icon(benefit["icon"].presence || "check") %></i><span><b><%= plain(benefit["title"]) %></b><%= rich(benefit["text"]) %></span></li>
+            <% end %>
+          </ul>
+        </aside>
+      <% end %>
+    </div>
+  </div>
+</section>
+<% end %>

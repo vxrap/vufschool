@@ -1,0 +1,95 @@
+<section class="section" id="signup">
+  <div class="wrap signup">
+    <div class="signup__side">
+      <span class="kicker">Запись</span>
+      <h2><%= plain(site.signup_title) %></h2>
+      <% if site.signup_text.present? %><p><%= rich(site.signup_text) %></p><% end %>
+      <% if site.signup_steps.any? %>
+        <ol class="next"><% site.signup_steps.each_with_index do |step, index| %><li><span><%= index + 1 %></span><%= rich(step) %></li><% end %></ol>
+      <% end %>
+      <div class="contacts">
+        <% if site.telegram_url.present? %>
+          <a class="contact" href="<%= site.telegram_url %>" target="_blank" rel="noopener" data-goal="telegram"><i><%= icon(:tg) %></i><span><b>Написать в Telegram</b><small>или в любой мессенджер на номер ниже</small></span></a>
+        <% end %>
+        <% if site.max_url.present? %>
+          <a class="contact" href="<%= site.max_url %>" target="_blank" rel="noopener" data-goal="max"><i><%= icon(:chat) %></i><span><b>Написать в Max</b><small>мессенджер</small></span></a>
+        <% end %>
+        <% if site.vk_url.present? %>
+          <a class="contact" href="<%= site.vk_url %>" target="_blank" rel="noopener" data-goal="vk"><i><%= icon(:chat) %></i><span><b>Написать ВКонтакте</b><small>сообщения сообщества</small></span></a>
+        <% end %>
+        <a class="contact" href="<%= site.phone_href %>" data-goal="phone"><i><%= icon(:phone) %></i><span><b><%= plain(site.phone).tr(" ", SiteHelper::NBSP) %></b><small>звонок</small></span></a>
+        <% if site.email.present? %>
+          <a class="contact" href="mailto:<%= site.email %>"><i><%= icon(:mail) %></i><span><b><%= site.email %></b><small>почта</small></span></a>
+        <% end %>
+      </div>
+    </div>
+
+    <form class="form" id="form" novalidate data-form-token="<%= @form_token %>">
+      <noscript><p class="form__err">Чтобы отправить заявку, включите JavaScript — или позвоните нам: <%= site.phone %>.</p></noscript>
+      <div class="form__body">
+        <div class="form__prog" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+
+        <div class="fstep" data-step="1">
+          <p class="form__step-l">Шаг 1 из 3</p>
+          <h3>Кто будет заниматься</h3>
+          <div class="fgroup"><span class="flabel" id="f-grade-l">Класс</span>
+            <div class="chips" role="group" aria-labelledby="f-grade-l" data-group="grade">
+              <% Lead::GRADES.each do |grade| %><button type="button" class="chip chip--num" data-v="<%= grade %>" aria-pressed="false"><%= grade %></button><% end %>
+            </div>
+          </div>
+          <div class="fgroup"><span class="flabel" id="f-subj-l">Предмет</span>
+            <div class="chips" role="group" aria-labelledby="f-subj-l" data-group="subj">
+              <% @subjects.each do |subject| %><button type="button" class="chip" data-v="<%= subject.key %>" aria-pressed="false"><%= subject.tab_label_or_name %></button><% end %>
+            </div>
+          </div>
+        </div>
+
+        <div class="fstep" data-step="2" hidden>
+          <p class="form__step-l">Шаг 2 из 3</p>
+          <h3>Что сейчас важнее</h3>
+          <fieldset class="fgroup"><legend class="flabel">Цель</legend>
+            <div class="radios">
+              <% Lead::GOALS.each do |key, label| %>
+                <label class="radio"><input type="radio" name="goal" id="g-<%= key %>" value="<%= key %>"><span><%= label %></span></label>
+              <% end %>
+            </div>
+          </fieldset>
+          <fieldset class="fgroup"><legend class="flabel">Формат</legend>
+            <div class="radios">
+              <% Lead::FORMATS.each do |key, label| %>
+                <label class="radio"><input type="radio" name="lesson_format" id="fmt-<%= key %>" value="<%= key %>"><span><%= label %></span></label>
+              <% end %>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="fstep" data-step="3" hidden>
+          <p class="form__step-l">Шаг 3 из 3</p>
+          <h3>Как с вами связаться</h3>
+          <div class="fgroup"><label for="f-name">Имя</label><input class="input" id="f-name" name="name" autocomplete="name" maxlength="80" placeholder="Например, Анна"></div>
+          <div class="fgroup"><label for="f-phone">Телефон</label><input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="+7 (___) ___-__-__"></div>
+          <fieldset class="fgroup"><legend class="flabel">Удобнее</legend>
+            <div class="radios">
+              <% Lead::CONTACT_METHODS.each do |key, label| %>
+                <label class="radio"><input type="radio" name="contact_method" id="via-<%= key %>" value="<%= key %>"<%= " checked" if key == "call" %>><span><%= label %></span></label>
+              <% end %>
+            </div>
+          </fieldset>
+          <label class="consent"><input type="checkbox" id="f-ok" name="consent"><span>Согласен на обработку персональных данных в соответствии с <a href="<%= privacy_path %>" target="_blank">политикой конфиденциальности</a></span></label>
+          <div class="hp" aria-hidden="true"><label>Сайт <input type="text" name="website" id="f-website" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+
+        <p class="form__err" id="f-err" role="alert"></p>
+        <div class="form__nav">
+          <button type="button" class="btn btn--ghost" id="f-back" hidden>Назад</button>
+          <button type="submit" class="btn btn--sun" id="f-next">Дальше</button>
+        </div>
+      </div>
+      <div class="done" role="status" id="f-done" tabindex="-1">
+        <i><%= icon(:check, size: 30) %></i>
+        <h3>Заявка принята</h3>
+        <p id="f-done-text">Спасибо! Скоро свяжемся с вами.</p>
+      </div>
+    </form>
+  </div>
+</section>

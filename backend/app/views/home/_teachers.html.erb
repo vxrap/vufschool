@@ -1,0 +1,46 @@
+<% count = @teachers.size %>
+<section class="section" id="teachers">
+  <div class="wrap">
+    <div class="head head--split">
+      <div>
+        <span class="kicker">Преподаватели</span>
+        <h2 class="h2"><%= count_word(count) %> <%= plural(count, "преподаватель", "преподавателя", "преподавателей") %> — вы&nbsp;знаете каждого по&nbsp;имени</h2>
+      </div>
+      <p class="sub sub--side">Главное — в&nbsp;трёх строках. Полный список дипломов — по&nbsp;кнопке.</p>
+    </div>
+    <div class="teachers">
+      <% @teachers.each do |teacher| %>
+        <article class="tcard">
+          <div class="tcard__ph<%= " tcard__ph--photo" if teacher.photo? %>">
+            <% if teacher.photo? %>
+              <%= image_tag teacher.photo.variant(:card), alt: teacher.name, width: 800, height: 600, loading: "lazy", decoding: "async" %>
+            <% else %>
+              <b aria-hidden="true"><%= teacher.initials %></b>
+            <% end %>
+          </div>
+          <div class="tcard__body">
+            <h3><%= teacher.name %></h3>
+            <% subjects = teacher.subjects.select(&:published?).sort_by(&:position) %>
+            <% if subjects.any? %>
+              <div class="tcard__subj"><% subjects.each do |subject| %><span><%= subject.tab_label_or_name %></span><% end %></div>
+            <% end %>
+            <ul class="hl">
+              <% teacher.highlights.each do |highlight| %><li><%= icon(:check, size: 20) %><span><%= rich(highlight) %></span></li><% end %>
+            </ul>
+            <% if teacher.details.any? %>
+              <details class="more">
+                <summary><%= teacher.details_label.presence || "Все дипломы и образование" %> <%= icon(:down, size: 18) %></summary>
+                <div class="more__in">
+                  <% teacher.details.each do |detail| %>
+                    <% if detail["title"].present? %><h4><%= detail["title"] %></h4><% end %>
+                    <p><%= rich(detail["text"]) %></p>
+                  <% end %>
+                </div>
+              </details>
+            <% end %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  </div>
+</section>

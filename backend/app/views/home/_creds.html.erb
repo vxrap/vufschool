@@ -1,0 +1,7 @@
+<section class="creds" aria-label="Кто преподаёт">
+  <div class="wrap creds__grid creds__grid--<%= site.credentials.size.clamp(1, 4) %>">
+    <% site.credentials.each do |item| %>
+      <div class="cred"><b><%= rich(item["title"]) %></b><% if item["caption"].present? %><span><%= plain(item["caption"]) %></span><% end %></div>
+    <% end %>
+  </div>
+</section>

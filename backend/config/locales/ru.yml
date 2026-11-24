@@ -1,0 +1,116 @@
+ru:
+  errors:
+    messages:
+      too_many_items: "— не больше %{count} пунктов"
+      item_too_long: "— пункт «%{item}» длиннее %{count} символов"
+      item_blank: "— пункт %{item} не заполнен"
+      item_invalid: "— в пункте %{item} неверное значение %{key}"
+      https_url: "должна быть ссылкой, начинающейся с https://"
+      phone_format: "нужен российский номер из 11 цифр"
+      invalid_list: "содержит неверные значения: %{items}"
+  activerecord:
+    errors:
+      models:
+        lead:
+          attributes:
+            consent_at:
+              blank: "— нужно согласие на обработку персональных данных"
+            grade:
+              blank: "— выберите класс"
+            subject:
+              blank: "— выберите предмет"
+    models:
+      user: "Пользователь"
+      lead: "Заявка"
+      teacher: "Преподаватель"
+      subject: "Предмет"
+      review: "Отзыв"
+      faq_item: "Вопрос"
+      page: "Страница"
+      site_setting: "Настройки сайта"
+    attributes:
+      user:
+        email_address: "Почта"
+        password: "Пароль"
+        password_confirmation: "Подтверждение пароля"
+        name: "Имя"
+        role: "Роль"
+        active: "Активен"
+      lead:
+        grade: "Класс"
+        subject: "Предмет"
+        subject_name: "Предмет"
+        goal: "Цель"
+        lesson_format: "Формат"
+        name: "Имя"
+        phone: "Телефон"
+        contact_method: "Способ связи"
+        status: "Статус"
+        teacher: "Преподаватель"
+        trial_at: "Пробное занятие"
+        consent_at: "Согласие"
+      lead_event:
+        body: "Текст заметки"
+      teacher:
+        name: "Имя и фамилия"
+        short_name: "Короткое имя"
+        initials: "Инициалы"
+        highlights: "Главные факты"
+        details_label: "Подпись кнопки"
+        details: "Дипломы и образование"
+        photo: "Фото"
+      subject:
+        key: "Код"
+        name: "Название"
+        tab_label: "Подпись вкладки"
+        accusative: "Винительный падеж"
+        school_note: "Строка под названием"
+        topics: "Темы"
+      review:
+        author_name: "Имя автора"
+        author_caption: "Подпись"
+        body: "Текст отзыва"
+        rating: "Оценка"
+      faq_item:
+        question: "Вопрос"
+        answer: "Ответ"
+      page:
+        slug: "Адрес"
+        title: "Заголовок"
+        body: "Текст"
+      site_setting:
+        phone: "Телефон"
+        phone_note: "Подпись под телефоном"
+        telegram_url: "Ссылка на Telegram"
+        max_url: "Ссылка на Max"
+        vk_url: "Ссылка на VK"
+        email: "Почта"
+        legal_name: "Исполнитель"
+        inn: "ИНН"
+        ogrn: "ОГРН/ОГРНИП"
+        price_individual: "Цена индивидуально"
+        price_group: "Цена в группе"
+        lesson_duration: "Длительность занятия"
+        group_size: "Размер группы"
+        price_included: "Что входит в цену"
+        price_rows: "Строки сравнения"
+        price_note: "Примечание к ценам"
+        hero_eyebrow: "Надзаголовок"
+        hero_title: "Заголовок"
+        hero_lead: "Подзаголовок"
+        picker_title: "Заголовок подбора"
+        platforms: "Платформы"
+        credentials: "Полоса регалий"
+        goals: "Карточки «С чем приходят»"
+        steps: "Шаги «Как проходит»"
+        benefits: "«Что получает родитель»"
+        signup_title: "Заголовок блока записи"
+        signup_text: "Текст блока записи"
+        signup_steps: "Шаги после заявки"
+        footer_text: "Текст в подвале"
+        seo_title: "Заголовок страницы (title)"
+        seo_description: "Описание (description)"
+        yandex_metrika_id: "Номер счётчика Метрики"
+        telegram_bot_token: "Токен бота"
+        telegram_chat_ids: "Chat id"
+        notify_emails: "Почта для уведомлений"

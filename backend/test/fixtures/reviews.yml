@@ -1,0 +1,7 @@
+example:
+  author_name: Ирина
+  author_caption: мама ученика 7 класса
+  body: Сын подтянул алгебру.
+  rating: 5
+  example: true
+  position: 1

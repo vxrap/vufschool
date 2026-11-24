@@ -1,0 +1,4 @@
+price:
+  question: Сколько стоит?
+  answer: "Занятие — от {price}. Звоните: {phone}"
+  position: 1

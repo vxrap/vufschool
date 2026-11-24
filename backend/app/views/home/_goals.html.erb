@@ -1,0 +1,18 @@
+<section class="section" id="goals">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">С чем приходят</span>
+      <h2 class="h2">Начнём с того, что важно именно вам</h2>
+    </div>
+    <div class="goals goals--<%= site.goals.size.clamp(1, 4) %>">
+      <% site.goals.each do |goal| %>
+        <article class="goal">
+          <% if goal["tag"].present? %><span class="goal__tag"><%= plain(goal["tag"]) %></span><% end %>
+          <h3><%= rich(goal["title"]) %></h3>
+          <p><%= rich(goal["text"]) %></p>
+          <button class="link" type="button" data-goal-pick="<%= goal["goal"] %>">Записаться <%= icon(:arrow) %></button>
+        </article>
+      <% end %>
+    </div>
+  </div>
+</section>

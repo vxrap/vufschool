@@ -1,0 +1,23 @@
+math:
+  key: math
+  name: Математика
+  tab_label: Математика
+  accusative: математику
+  school_note: "5–9 класс: арифметика, алгебра и геометрия"
+  topics: ["Дроби", "Уравнения"]
+  position: 1
+
+phys:
+  key: phys
+  name: Физика
+  tab_label: Физика
+  accusative: физику
+  school_note: В школе — с 7 класса
+  topics: ["Механика"]
+  position: 2
+
+hidden:
+  key: hidden
+  name: Скрытый предмет
+  position: 3
+  published: false

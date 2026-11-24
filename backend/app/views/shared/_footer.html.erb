@@ -1,0 +1,32 @@
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div>
+        <a class="logo" href="/#top"><span class="logo__mark">V</span><span class="logo__txt">VUF<span>School</span></span></a>
+        <p><%= rich(site.footer_text) %></p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul><li><a href="/#subjects">Предметы</a></li><li><a href="/#teachers">Преподаватели</a></li><li><a href="/#price">Цены</a></li><li><a href="/#faq">Вопросы</a></li></ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="<%= site.phone_href %>" data-goal="phone"><%= plain(site.phone).tr(" ", SiteHelper::NBSP) %></a></li>
+          <% if site.telegram_url.present? %><li><a href="<%= site.telegram_url %>" target="_blank" rel="noopener" data-goal="telegram">Telegram</a></li><% end %>
+          <% if site.max_url.present? %><li><a href="<%= site.max_url %>" target="_blank" rel="noopener" data-goal="max">Max</a></li><% end %>
+          <% if site.vk_url.present? %><li><a href="<%= site.vk_url %>" target="_blank" rel="noopener" data-goal="vk">ВКонтакте</a></li><% end %>
+          <% if site.email.present? %><li><a href="mailto:<%= site.email %>"><%= site.email %></a></li><% end %>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__legal">
+      <span>© <%= Time.zone.today.year %> VUF School</span>
+      <a href="<%= privacy_path %>">Политика конфиденциальности</a>
+      <a href="<%= offer_path %>">Договор-оферта</a>
+      <% if site.legal_name.present? %>
+        <span><%= [ site.legal_name, (site.inn.present? ? "ИНН #{site.inn}" : nil), (site.ogrn.present? ? "ОГРН #{site.ogrn}" : nil) ].compact.join(", ") %></span>
+      <% end %>
+    </div>
+  </div>
+</footer>

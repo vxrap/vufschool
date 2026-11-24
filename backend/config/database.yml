@@ -1,0 +1,33 @@
+# PostgreSQL. Подключение задаётся переменными окружения (см. docker-compose.yml):
+#   DB_HOST, DB_PORT, DB_USERNAME, DB_PASSWORD.
+# DATABASE_URL сознательно не используется в разработке: он применился бы и к тестовой
+# среде, и тесты стёрли бы данные разработки.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
+  port: <%= ENV.fetch("DB_PORT", 5432) %>
+  username: <%= ENV.fetch("DB_USERNAME", "vuf") %>
+  password: <%= ENV["DB_PASSWORD"] %>
+
+development:
+  <<: *default
+  database: vuf_school_development
+
+test:
+  <<: *default
+  database: vuf_school_test
+
+production:
+  primary: &primary_production
+    <<: *default
+    database: <%= ENV.fetch("DB_NAME", "vuf_school_production") %>
+  cache:
+    <<: *primary_production
+    database: <%= ENV.fetch("DB_NAME", "vuf_school_production") %>_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: <%= ENV.fetch("DB_NAME", "vuf_school_production") %>_queue
+    migrations_paths: db/queue_migrate

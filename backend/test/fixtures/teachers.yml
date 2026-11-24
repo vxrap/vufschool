@@ -1,0 +1,15 @@
+fil:
+  name: Артём Филимонов
+  short_name: Артём Ф.
+  initials: АФ
+  highlights: ["**Победитель** регионального этапа ВсОШ"]
+  details: [{"title": "Математика", "text": "Дипломы"}]
+  position: 1
+
+usov:
+  name: Артём Усов
+  short_name: Артём У.
+  initials: АУ
+  highlights: ["1 место на олимпиаде МФТИ"]
+  details: []
+  position: 2

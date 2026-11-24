@@ -1,0 +1,36 @@
+<section class="section section--soft" id="subjects">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Предметы</span>
+      <h2 class="h2"><%= @subjects.size %> <%= plural(@subjects.size, "предмет", "предмета", "предметов") %> — и&nbsp;сразу видно, кто ведёт</h2>
+    </div>
+    <div class="subj">
+      <div class="subj__tabs" role="tablist" aria-label="Предметы" id="stabs">
+        <% @subjects.each_with_index do |subject, index| %>
+          <% count = subject.published_teachers.size %>
+          <button class="stab" type="button" role="tab" id="tab-<%= subject.key %>" aria-controls="panel-<%= subject.key %>"
+                  aria-selected="<%= index.zero? %>" tabindex="<%= index.zero? ? 0 : -1 %>" data-subject="<%= subject.key %>">
+            <%= subject.tab_label_or_name %><small><%= count %> <%= plural(count, "преподаватель", "преподавателя", "преподавателей") %></small>
+          </button>
+        <% end %>
+      </div>
+      <div class="subj__panels">
+        <% @subjects.each_with_index do |subject, index| %>
+          <div class="spanel" role="tabpanel" id="panel-<%= subject.key %>" aria-labelledby="tab-<%= subject.key %>" tabindex="0"<%= " hidden" unless index.zero? %>>
+            <div class="spanel__top">
+              <div><h3><%= subject.name %></h3><% if subject.school_note.present? %><p class="spanel__school"><%= plain(subject.school_note) %></p><% end %></div>
+              <div class="spanel__price"><b><%= price_label(site.price_individual) %></b><span>за <%= plain(site.lesson_duration) %></span></div>
+            </div>
+            <% if subject.topics.any? %>
+              <ul class="topics"><% subject.topics.each do |topic| %><li><%= plain(topic) %></li><% end %></ul>
+            <% end %>
+            <div class="spanel__who">
+              <div class="tlist"><% subject.published_teachers.each do |teacher| %><span class="tmini"><i><%= teacher_avatar(teacher) %></i><%= teacher.name %></span><% end %></div>
+              <a class="btn btn--sun btn--sm" href="#signup" data-subject-pick="<%= subject.key %>">Записаться на <%= subject.accusative_or_name %></a>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

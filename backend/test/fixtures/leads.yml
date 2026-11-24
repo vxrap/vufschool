@@ -1,0 +1,21 @@
+fresh:
+  grade: 8
+  subject: phys
+  subject_name: Физика
+  goal: oge
+  lesson_format: individual
+  name: Анна
+  phone: "79991234567"
+  contact_method: call
+  status: new
+  consent_at: <%= 1.hour.ago.to_fs(:db) %>
+
+formula:
+  grade: 7
+  subject: math
+  subject_name: Математика
+  name: "=HYPERLINK(\"http://evil\")"
+  phone: "79990000000"
+  contact_method: messenger
+  status: in_progress
+  consent_at: <%= 2.days.ago.to_fs(:db) %>

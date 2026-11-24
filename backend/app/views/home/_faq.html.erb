@@ -1,0 +1,13 @@
+<section class="section section--soft" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Вопросы</span>
+      <h2 class="h2">Частые вопросы родителей</h2>
+    </div>
+    <div class="faq">
+      <% @faq.each do |item| %>
+        <details class="qa"><summary><%= plain(item.question) %><i aria-hidden="true">+</i></summary><p><%= rich(item.answer) %></p></details>
+      <% end %>
+    </div>
+  </div>
+</section>
