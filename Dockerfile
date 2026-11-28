@@ -1,10 +1,9 @@
-# syntax=docker/dockerfile:1
 # check=error=true
 
 # Продовый образ: собирает админку (Vue) и Rails-приложение в один контейнер.
-#   docker build -t vuf-school .
-#   docker run -d -p 80:80 --env-file .env --name vuf-school vuf-school
-# Переменные окружения — см. .env.example. Для локальной разработки — docker-compose.yml.
+# На сервере его собирает и запускает deploy/compose.yml вместе с PostgreSQL и HTTPS (docs/deploy-regru.md).
+# Отдельный запуск и требования к прокси — README, раздел «Продакшен». Разработка — docker-compose.yml.
+# Директивы # syntax нет намеренно: сборка не тянет фронтенд Dockerfile из Docker Hub.
 
 ARG RUBY_VERSION=3.4.13
 ARG NODE_VERSION=22
