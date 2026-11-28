@@ -8,7 +8,7 @@
 | Публичный сайт | Rails 8.1 рендерит HTML на сервере (SEO, скорость), лёгкий JS без фреймворков | `backend/app/views`, `backend/app/assets` |
 | API и данные | Ruby 3.4, Rails 8.1, PostgreSQL 17, Active Storage + libvips | `backend/` |
 | Админка | Vue 3 + TypeScript + Vite, собирается в `backend/public/admin` | `admin/` |
-| Окружение | Docker Compose (разработка), Dockerfile (прод) | `docker-compose.yml`, `Dockerfile` |
+| Окружение | Docker Compose (разработка), Dockerfile и Compose с Caddy (прод) | `docker-compose.yml`, `Dockerfile`, `deploy/` |
 
 Дизайн-документ: [docs/superpowers/specs/2026-11-24-vuf-school-design.md](docs/superpowers/specs/2026-11-24-vuf-school-design.md).
 Отчёт по безопасности: [docs/security-audit.md](docs/security-audit.md).
@@ -74,6 +74,28 @@ docker compose exec web bin/rubocop
 
 ## Продакшен
 
+Пошаговая инструкция для облачного сервера reg.ru — [docs/deploy-regru.md](docs/deploy-regru.md).
+Коротко, на сервере с Docker:
+
+```bash
+git clone git@github.com:vxrap/vufschool.git && cd vufschool/deploy
+cp ../.env.example .env        # заполнить: секреты, домен, первый администратор
+docker compose up -d --build
+```
+
+[`deploy/compose.yml`](deploy/compose.yml) поднимает PostgreSQL, приложение и Caddy, который сам получает
+HTTPS-сертификат Let's Encrypt. Наружу открыты только порты 80 и 443. Резервные копии базы и фото делает
+`deploy/backup.sh`, обновление — `git pull && docker compose up -d --build`.
+
+После первого входа смените пароль администратора в профиле и удалите `ADMIN_PASSWORD` из `deploy/.env`.
+Затем в админке загрузите фото, замените отзывы-примеры, заполните реквизиты, политику и оферту
+(все пометки `[[…]]`), подключите уведомления и Яндекс Метрику — чек-лист на сводке подскажет.
+
+Удаление заявки по запросу родителя стирает её из базы, но не из Telegram-чатов и почты, куда ушли
+уведомления: эти копии нужно удалить вручную.
+
+### Свой прокси вместо Caddy
+
 1. Скопируйте `.env.example` в `.env` и заполните: секрет, база, `APP_HOST`, `APP_HOSTS`
    (без `APP_HOSTS` контейнер не стартует) и первый администратор.
 2. Соберите и запустите образ:
@@ -117,11 +139,5 @@ docker compose exec web bin/rubocop
        client_max_body_size 12m;
    }
    ```
-4. После первого входа смените пароль администратора в профиле и удалите `ADMIN_PASSWORD` из `.env`.
-5. В админке: загрузите фото, замените отзывы-примеры, заполните реквизиты, политику и оферту
-   (все пометки `[[…]]`), подключите уведомления и Яндекс Метрику — чек-лист на сводке подскажет.
-
-Удаление заявки по запросу родителя стирает её из базы, но не из Telegram-чатов и почты, куда ушли
-уведомления: эти копии нужно удалить вручную.
 
 Картинка для соцсетей: положите `backend/public/og-image.png` (1200×630) — она подключится сама.

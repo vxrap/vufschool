@@ -1,0 +1,66 @@
+# Продакшен на одном сервере: PostgreSQL + приложение + Caddy (HTTPS с сертификатом Let's Encrypt).
+# Подробная инструкция: docs/deploy-regru.md
+#
+#   cp ../.env.example .env    # заполнить: DOMAIN, SECRET_KEY_BASE, DB_PASSWORD, APP_HOST, APP_HOSTS, ADMIN_*
+#   docker compose up -d --build
+#
+# Наружу открыты только порты Caddy (80 и 443). Приложение и база доступны лишь внутри сети compose.
+name: vufschool
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-vuf}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Задайте DB_PASSWORD в deploy/.env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: ..
+    image: vufschool-web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: db
+      HTTP_PORT: "80" # порт Thruster внутри контейнера; Caddy обращается к web:80
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - storage:/rails/storage
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://127.0.0.1:80/up"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    # Для сертификата Let's Encrypt нужны именно 80 и 443; другие порты — только для локальной проверки.
+    ports:
+      - "${PUBLIC_HTTP_PORT:-80}:80"
+      - "${PUBLIC_HTTPS_PORT:-443}:443"
+      - "${PUBLIC_HTTPS_PORT:-443}:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?Задайте DOMAIN в deploy/.env, например vufschool.ru}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+
+volumes:
+  db:
+  storage:
+  caddy_data:
+  caddy_config:
